@@ -21,6 +21,7 @@
   "block.accelerated_furnace.accel_furnace_7": "加速熔炉 7 阶",
   "block.accelerated_furnace.accel_furnace_8": "加速熔炉 8 阶",
   "block.accelerated_furnace.accel_furnace_9": "加速熔炉 9 阶",
+  "pack.accelerated_furnace.description": "加速熔炉模组的资源文件",
   "tooltip.accelerated_furnace.combine": "两个同阶熔炉可合成为高一阶",
   "tooltip.accelerated_furnace.max": "满阶：炉顶喷出火柱",
   "tooltip.accelerated_furnace.speed": "烧炼速度 +%1$s%%",

@@ -10,19 +10,17 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.server.level.ServerLevel;
 
 /**
  * 第 N 阶加速熔炉：原版熔炉的全部功能 + 每阶 +20% 熔炼速度。
- * 十阶是十个独立方块，两个同阶熔炉可以合成高一阶（配方见 data/.../recipe）。
+ * 十阶是十个独立方块，两个同阶熔炉可以合成高一阶（配方见 data/.../recipes）。
  */
 public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
-    /** 每阶额外提升的熔炼速度（20%）。 */
+    /** 每阶额外提升的烧炼速度（20%）。 */
     public static final float SPEED_PER_TIER = 0.2F;
 
     private final int tier;
@@ -54,12 +52,12 @@ public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide()) {
+        if (level.isClientSide) {
             return null;
         }
         return (tickLevel, tickPos, tickState, blockEntity) -> {
-            if (blockEntity instanceof AcceleratedFurnaceBlockEntity furnace && tickLevel instanceof ServerLevel serverLevel) {
-                AbstractFurnaceBlockEntity.serverTick(serverLevel, tickPos, tickState, furnace);
+            if (blockEntity instanceof AcceleratedFurnaceBlockEntity furnace) {
+                furnace.tickAccelerated(tickLevel, tickPos, tickState);
             }
         };
     }

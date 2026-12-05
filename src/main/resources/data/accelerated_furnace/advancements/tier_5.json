@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "has_tier_5": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "accelerated_furnace:accel_furnace_5"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.accelerated_furnace.tier_5.description"
+    },
+    "icon": {
+      "item": "accelerated_furnace:accel_furnace_5"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.accelerated_furnace.tier_5.title"
+    }
+  },
+  "parent": "accelerated_furnace:tier_3",
+  "requirements": [
+    [
+      "has_tier_5"
+    ]
+  ]
+}

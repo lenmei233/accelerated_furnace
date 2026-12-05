@@ -21,6 +21,7 @@
   "block.accelerated_furnace.accel_furnace_7": "Horno acelerado (nivel 7)",
   "block.accelerated_furnace.accel_furnace_8": "Horno acelerado (nivel 8)",
   "block.accelerated_furnace.accel_furnace_9": "Horno acelerado (nivel 9)",
+  "pack.accelerated_furnace.description": "Recursos del mod Horno acelerado",
   "tooltip.accelerated_furnace.combine": "Combina dos hornos del mismo nivel para obtener el siguiente",
   "tooltip.accelerated_furnace.max": "Nivel máximo: columna de fuego",
   "tooltip.accelerated_furnace.speed": "Velocidad de fundición +%1$s%%",

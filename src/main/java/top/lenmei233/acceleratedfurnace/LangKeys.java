@@ -10,7 +10,7 @@ package top.lenmei233.acceleratedfurnace;
  * <p>占位符统一用带序号的形式（{@code %1$s}、{@code %2$s}），这样译文可以自由调整语序；
  * 字面百分号写成 {@code %%}。</p>
  *
- * <p>成就的标题与说明由 {@code data/accelerated_furnace/advancement/*.json} 直接引用，
+ * <p>成就的标题与说明由 {@code data/accelerated_furnace/advancements/*.json} 直接引用，
  * 键固定为 {@code advancements.accelerated_furnace.<成就名>.title} 与
  * {@code advancements.accelerated_furnace.<成就名>.description}，同样要在所有语言里补齐。</p>
  */
@@ -25,6 +25,8 @@ public final class LangKeys {
     public static final String TOOLTIP_COMBINE = TOOLTIP_PREFIX + "combine";
     /** 已经是满阶时的说明。 */
     public static final String TOOLTIP_MAX = TOOLTIP_PREFIX + "max";
+    /** 资源包（模组资源）描述。 */
+    public static final String PACK_DESCRIPTION = "pack.accelerated_furnace.description";
 
     private LangKeys() {
     }

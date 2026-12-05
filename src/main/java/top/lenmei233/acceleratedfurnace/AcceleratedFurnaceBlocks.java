@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -29,9 +29,9 @@ public final class AcceleratedFurnaceBlocks {
     public static final List<RegistryObject<Item>> FURNACE_ITEMS = new ArrayList<>(MAX_TIER);
 
     public static final RegistryObject<BlockEntityType<AcceleratedFurnaceBlockEntity>> FURNACE_BLOCK_ENTITY =
-            BLOCK_ENTITY_TYPES.register("accel_furnace", () -> new BlockEntityType<>(
-                    (pos, state) -> new AcceleratedFurnaceBlockEntity(pos, state),
-                    validBlocks()));
+            BLOCK_ENTITY_TYPES.register("accel_furnace", () -> BlockEntityType.Builder
+                    .of(AcceleratedFurnaceBlockEntity::new, validBlocks())
+                    .build(null));
 
     static {
         for (int tier = 1; tier <= MAX_TIER; tier++) {
@@ -39,7 +39,7 @@ public final class AcceleratedFurnaceBlocks {
             final String name = "accel_furnace_" + tier;
             RegistryObject<AcceleratedFurnaceBlock> block = ModRegistry.block(name,
                     properties -> new AcceleratedFurnaceBlock(furnaceTier, properties),
-                    blockProperties(name));
+                    blockProperties());
             RegistryObject<Item> item = ModRegistry.item(name,
                     properties -> new AcceleratedFurnaceItem(block.get(), furnaceTier, properties),
                     itemProperties(furnaceTier));
@@ -51,17 +51,16 @@ public final class AcceleratedFurnaceBlocks {
     private AcceleratedFurnaceBlocks() {
     }
 
-    private static Set<Block> validBlocks() {
+    private static Block[] validBlocks() {
         Set<Block> blocks = new LinkedHashSet<>();
         for (RegistryObject<AcceleratedFurnaceBlock> furnace : FURNACES) {
             blocks.add(furnace.get());
         }
-        return blocks;
+        return blocks.toArray(new Block[0]);
     }
 
-    private static BlockBehaviour.Properties blockProperties(String name) {
+    private static BlockBehaviour.Properties blockProperties() {
         return BlockBehaviour.Properties.of()
-                .setId(ModRegistry.BLOCKS.key(name))
                 .mapColor(MapColor.STONE)
                 .strength(3.5F)
                 .sound(SoundType.STONE)
@@ -69,7 +68,7 @@ public final class AcceleratedFurnaceBlocks {
     }
 
     private static Item.Properties itemProperties(int tier) {
-        Item.Properties properties = new Item.Properties().useBlockDescriptionPrefix();
+        Item.Properties properties = new Item.Properties();
         if (tier >= 8) {
             properties = properties.rarity(Rarity.RARE);
         }
@@ -80,7 +79,7 @@ public final class AcceleratedFurnaceBlocks {
     }
 
     /** 在模组构造器里调用。 */
-    public static void register(BusGroup modBus) {
+    public static void register(IEventBus modBus) {
         BLOCK_ENTITY_TYPES.register(modBus);
     }
 }

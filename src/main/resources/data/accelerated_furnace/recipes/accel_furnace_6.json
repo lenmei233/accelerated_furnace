@@ -1,0 +1,15 @@
+{
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "accelerated_furnace:accel_furnace_5"
+    },
+    {
+      "item": "accelerated_furnace:accel_furnace_5"
+    }
+  ],
+  "result": {
+    "item": "accelerated_furnace:accel_furnace_6"
+  },
+  "type": "minecraft:crafting_shapeless"
+}

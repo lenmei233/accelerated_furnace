@@ -21,6 +21,7 @@
   "block.accelerated_furnace.accel_furnace_7": "加速かまど（7段階）",
   "block.accelerated_furnace.accel_furnace_8": "加速かまど（8段階）",
   "block.accelerated_furnace.accel_furnace_9": "加速かまど（9段階）",
+  "pack.accelerated_furnace.description": "加速かまどのリソース",
   "tooltip.accelerated_furnace.combine": "同じ段階のかまど2つで次の段階に合成",
   "tooltip.accelerated_furnace.max": "最大段階：炉頂から火柱",
   "tooltip.accelerated_furnace.speed": "精錬速度 +%1$s%%",

@@ -21,6 +21,7 @@
   "block.accelerated_furnace.accel_furnace_7": "가속 화로 (7단계)",
   "block.accelerated_furnace.accel_furnace_8": "가속 화로 (8단계)",
   "block.accelerated_furnace.accel_furnace_9": "가속 화로 (9단계)",
+  "pack.accelerated_furnace.description": "가속 화로 리소스",
   "tooltip.accelerated_furnace.combine": "같은 단계의 화로 2개로 다음 단계 제작",
   "tooltip.accelerated_furnace.max": "최대 단계: 화로 위의 불기둥",
   "tooltip.accelerated_furnace.speed": "제련 속도 +%1$s%%",

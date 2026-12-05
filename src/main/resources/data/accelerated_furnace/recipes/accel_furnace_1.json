@@ -1,0 +1,20 @@
+{
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "S": {
+      "tag": "minecraft:stone_crafting_materials"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SFS",
+    "SSS"
+  ],
+  "result": {
+    "item": "accelerated_furnace:accel_furnace_1"
+  },
+  "type": "minecraft:crafting_shaped"
+}
