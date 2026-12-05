@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "has_tier_1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "translate": "advancements.accelerated_furnace.root.description"
+    },
+    "icon": {
+      "id": "accelerated_furnace:accel_furnace_1"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.accelerated_furnace.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_tier_1"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

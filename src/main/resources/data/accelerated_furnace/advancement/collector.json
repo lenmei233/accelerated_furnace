@@ -1,0 +1,155 @@
+{
+  "criteria": {
+    "has_tier_1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_10": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_10"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_3": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_3"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_4": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_4"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_6": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_6"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_7": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_7"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_8": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_8"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tier_9": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_9"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.accelerated_furnace.collector.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "accelerated_furnace:accel_furnace_10"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.accelerated_furnace.collector.title"
+    }
+  },
+  "parent": "accelerated_furnace:tier_10",
+  "requirements": [
+    [
+      "has_tier_1"
+    ],
+    [
+      "has_tier_2"
+    ],
+    [
+      "has_tier_3"
+    ],
+    [
+      "has_tier_4"
+    ],
+    [
+      "has_tier_5"
+    ],
+    [
+      "has_tier_6"
+    ],
+    [
+      "has_tier_7"
+    ],
+    [
+      "has_tier_8"
+    ],
+    [
+      "has_tier_9"
+    ],
+    [
+      "has_tier_10"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "accelerated_furnace:block/accel_furnace_frame",
+  "textures": {
+    "front": "accelerated_furnace:block/accel_furnace_front_5"
+  }
+}

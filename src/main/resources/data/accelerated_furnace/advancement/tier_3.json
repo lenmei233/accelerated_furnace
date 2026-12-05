@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "has_tier_3": {
+      "conditions": {
+        "items": [
+          {
+            "items": "accelerated_furnace:accel_furnace_3"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.accelerated_furnace.tier_3.description"
+    },
+    "icon": {
+      "id": "accelerated_furnace:accel_furnace_3"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.accelerated_furnace.tier_3.title"
+    }
+  },
+  "parent": "accelerated_furnace:root",
+  "requirements": [
+    [
+      "has_tier_3"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
