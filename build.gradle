@@ -1,5 +1,5 @@
 plugins { id 'java'; id 'net.minecraftforge.gradle' version '[7.0.17,8)' }
-version = '1.0.0-r7'
+version = '1.0.0-r8'
 group = 'top.lenmei233.acceleratedfurnace'
 base { archivesName = 'accelerated_furnace' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
