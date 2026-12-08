@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "accelerated_furnace",
+  "version": "${version}",
+  "name": "Accelerated Furnace",
+  "description": "A ten-tier stackable accelerated furnace. Surround a furnace with stone to craft tier 1, then combine two furnaces of the same tier into the next tier, all the way to tier 10. Smelting speed scales linearly: +20% per tier, so tier 1 is 1.2x, tier 5 is 2x and tier 10 is 3x vanilla speed, while fuel still burns at the normal rate - the higher the tier, the more fuel each item saves. Higher tiers also add sparks, a deeper crackle and a pillar of flame on top of tier 10. Six advancements track the climb. All vanilla furnace features and the standard GUI are kept.",
+  "authors": [
+    "lenmei233"
+  ],
+  "contact": {},
+  "license": "All Rights Reserved",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "top.lenmei233.acceleratedfurnace.GeneratedMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

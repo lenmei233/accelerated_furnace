@@ -10,12 +10,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.server.level.ServerLevel;
 
 /**
  * 第 N 阶加速熔炉：原版熔炉的全部功能 + 每阶 +20% 熔炼速度。
@@ -27,7 +26,7 @@ public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
 
     private final int tier;
 
-    public AcceleratedFurnaceBlock(int tier, Properties properties) {
+    public AcceleratedFurnaceBlock(int tier, BlockBehaviour.Properties properties) {
         super(properties);
         this.tier = tier;
     }
@@ -54,21 +53,15 @@ public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide()) {
-            return null;
-        }
-        return (tickLevel, tickPos, tickState, blockEntity) -> {
-            if (blockEntity instanceof AcceleratedFurnaceBlockEntity furnace && tickLevel instanceof ServerLevel serverLevel) {
-                AbstractFurnaceBlockEntity.serverTick(serverLevel, tickPos, tickState, furnace);
-            }
-        };
+        // 原版熔炉的 ticker 帮手：只在服务端返回，内部调用 AbstractFurnaceBlockEntity.serverTick
+        return createFurnaceTicker(level, type, AcceleratedFurnaceBlocks.FURNACE_BLOCK_ENTITY);
     }
 
     @Override
     protected void openContainer(Level level, BlockPos pos, Player player) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof AcceleratedFurnaceBlockEntity) {
-            player.openMenu((AcceleratedFurnaceBlockEntity) blockEntity);
+        if (blockEntity instanceof AcceleratedFurnaceBlockEntity furnace) {
+            player.openMenu(furnace);
         }
     }
 

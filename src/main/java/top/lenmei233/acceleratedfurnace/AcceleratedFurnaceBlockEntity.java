@@ -1,7 +1,6 @@
 package top.lenmei233.acceleratedfurnace;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -21,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class AcceleratedFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
     public AcceleratedFurnaceBlockEntity(BlockPos pos, BlockState state) {
-        super(AcceleratedFurnaceBlocks.FURNACE_BLOCK_ENTITY.get(), pos, state, RecipeType.SMELTING);
+        super(AcceleratedFurnaceBlocks.FURNACE_BLOCK_ENTITY, pos, state, RecipeType.SMELTING);
     }
 
     /** 当前方块对应的阶级（1..10）。 */
@@ -52,15 +51,21 @@ public class AcceleratedFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
         return new FurnaceMenu(containerId, inventory, this, this.dataAccess);
     }
 
-    /** 每次真正烧掉一份燃料时给一点“点火”音效反馈。 */
+    /**
+     * 每次真正烧掉一份燃料时给一点“点火”音效反馈。
+     *
+     * <p>原版把 {@code consumeFuel} 收成了 private static，覆写不了；{@link #getBurnDuration}
+     * 在 serverTick 里恰好只在“燃料被消耗”那一刻调用一次，拿它当钩子等价。</p>
+     */
     @Override
-    protected void consumeFuel(ServerLevel level, BlockPos pos, NonNullList<ItemStack> items, ItemStack fuel) {
-        super.consumeFuel(level, pos, items, fuel);
+    protected int getBurnDuration(ServerLevel level, ItemStack fuel) {
+        int duration = super.getBurnDuration(level, fuel);
         int tier = this.getTier();
         if (tier >= 4 && level.getRandom().nextFloat() < 0.5F) {
             float volume = 0.25F + tier * 0.02F;
             float pitch = 0.8F + level.getRandom().nextFloat() * 0.15F;
-            level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, volume, pitch);
+            level.playSound(null, this.worldPosition, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, volume, pitch);
         }
+        return duration;
     }
 }

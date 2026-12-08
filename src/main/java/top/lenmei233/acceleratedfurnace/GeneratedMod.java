@@ -1,9 +1,12 @@
 package top.lenmei233.acceleratedfurnace;
 
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 
 /**
  * 加速熔炉：可堆叠十阶的熔炉。
@@ -12,21 +15,25 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
  * “燃烧加成倍率”，于是原版熔炉的烧炼配方、经验、漏斗、比较器、界面全部保留，
  * 而每阶多 20% 的烧炼速度，燃料燃烧速度不变（越叠越省燃料）。</p>
  */
-@Mod(GeneratedMod.MOD_ID)
-public final class GeneratedMod {
+public final class GeneratedMod implements ModInitializer {
     public static final String MOD_ID = "accelerated_furnace";
 
-    public GeneratedMod(FMLJavaModLoadingContext context) {
-        ModRegistry.register(context.getModBusGroup());
-        AcceleratedFurnaceBlocks.register(context.getModBusGroup());
-        BuildCreativeModeTabContentsEvent.BUS.addListener(GeneratedMod::addCreativeTabItems);
-    }
+    /**
+     * 原版「功能方块」标签的注册键。
+     *
+     * <p>26.x 里 {@code CreativeModeTabs} 的标签字段不再对外暴露，只能自己按同样的
+     * 命名空间与路径重建一个等价的键，事件按 {@link ResourceKey#equals} 匹配。</p>
+     */
+    public static final ResourceKey<CreativeModeTab> FUNCTIONAL_BLOCKS =
+            ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("functional_blocks"));
 
-    private static void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            for (int i = 0; i < AcceleratedFurnaceBlocks.MAX_TIER; i++) {
-                event.accept(AcceleratedFurnaceBlocks.FURNACE_ITEMS.get(i));
+    @Override
+    public void onInitialize() {
+        AcceleratedFurnaceBlocks.init();
+        CreativeModeTabEvents.modifyOutputEvent(FUNCTIONAL_BLOCKS).register(output -> {
+            for (Item item : AcceleratedFurnaceBlocks.FURNACE_ITEMS) {
+                output.accept(item);
             }
-        }
+        });
     }
 }

@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 97,
-    "description": "Accelerated Furnace resources"
+    "description": "Accelerated Furnace resources",
+    "min_format": 82,
+    "max_format": 121
   }
 }
