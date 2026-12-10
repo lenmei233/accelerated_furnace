@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "accelerated_furnace:accel_furnace_6",
-    "accelerated_furnace:accel_furnace_6"
+    {
+      "item": "accelerated_furnace:accel_furnace_6"
+    },
+    {
+      "item": "accelerated_furnace:accel_furnace_6"
+    }
   ],
   "result": {
     "id": "accelerated_furnace:accel_furnace_7"

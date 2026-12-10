@@ -1,9 +1,8 @@
 package top.lenmei233.acceleratedfurnace;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
@@ -11,10 +10,11 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** 十阶加速熔炉的方块、物品与方块实体类型。 */
 public final class AcceleratedFurnaceBlocks {
@@ -22,25 +22,25 @@ public final class AcceleratedFurnaceBlocks {
     public static final int MAX_TIER = 10;
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, GeneratedMod.MOD_ID);
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GeneratedMod.MOD_ID);
 
     /** 第 1 阶到第 10 阶，下标 0 对应第 1 阶。 */
-    public static final List<RegistryObject<AcceleratedFurnaceBlock>> FURNACES = new ArrayList<>(MAX_TIER);
-    public static final List<RegistryObject<Item>> FURNACE_ITEMS = new ArrayList<>(MAX_TIER);
+    public static final List<DeferredBlock<AcceleratedFurnaceBlock>> FURNACES = new ArrayList<>(MAX_TIER);
+    public static final List<DeferredItem<? extends Item>> FURNACE_ITEMS = new ArrayList<>(MAX_TIER);
 
-    public static final RegistryObject<BlockEntityType<AcceleratedFurnaceBlockEntity>> FURNACE_BLOCK_ENTITY =
-            BLOCK_ENTITY_TYPES.register("accel_furnace", () -> new BlockEntityType<>(
-                    (pos, state) -> new AcceleratedFurnaceBlockEntity(pos, state),
-                    validBlocks()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AcceleratedFurnaceBlockEntity>> FURNACE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("accel_furnace",
+                    () -> BlockEntityType.Builder.of(AcceleratedFurnaceBlockEntity::new, validBlocks())
+                            .build(null));
 
     static {
         for (int tier = 1; tier <= MAX_TIER; tier++) {
             final int furnaceTier = tier;
             final String name = "accel_furnace_" + tier;
-            RegistryObject<AcceleratedFurnaceBlock> block = ModRegistry.block(name,
+            DeferredBlock<AcceleratedFurnaceBlock> block = ModRegistry.block(name,
                     properties -> new AcceleratedFurnaceBlock(furnaceTier, properties),
-                    blockProperties(name));
-            RegistryObject<Item> item = ModRegistry.item(name,
+                    blockProperties());
+            DeferredItem<AcceleratedFurnaceItem> item = ModRegistry.item(name,
                     properties -> new AcceleratedFurnaceItem(block.get(), furnaceTier, properties),
                     itemProperties(furnaceTier));
             FURNACES.add(block);
@@ -51,17 +51,12 @@ public final class AcceleratedFurnaceBlocks {
     private AcceleratedFurnaceBlocks() {
     }
 
-    private static Set<Block> validBlocks() {
-        Set<Block> blocks = new LinkedHashSet<>();
-        for (RegistryObject<AcceleratedFurnaceBlock> furnace : FURNACES) {
-            blocks.add(furnace.get());
-        }
-        return blocks;
+    private static Block[] validBlocks() {
+        return FURNACES.stream().map(DeferredBlock::get).toArray(Block[]::new);
     }
 
-    private static BlockBehaviour.Properties blockProperties(String name) {
+    private static BlockBehaviour.Properties blockProperties() {
         return BlockBehaviour.Properties.of()
-                .setId(ModRegistry.BLOCKS.key(name))
                 .mapColor(MapColor.STONE)
                 .strength(3.5F)
                 .sound(SoundType.STONE)
@@ -69,7 +64,7 @@ public final class AcceleratedFurnaceBlocks {
     }
 
     private static Item.Properties itemProperties(int tier) {
-        Item.Properties properties = new Item.Properties().useBlockDescriptionPrefix();
+        Item.Properties properties = new Item.Properties();
         if (tier >= 8) {
             properties = properties.rarity(Rarity.RARE);
         }
@@ -80,7 +75,7 @@ public final class AcceleratedFurnaceBlocks {
     }
 
     /** 在模组构造器里调用。 */
-    public static void register(BusGroup modBus) {
+    public static void register(IEventBus modBus) {
         BLOCK_ENTITY_TYPES.register(modBus);
     }
 }

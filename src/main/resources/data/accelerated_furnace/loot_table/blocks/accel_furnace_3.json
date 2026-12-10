@@ -2,23 +2,27 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:copy_components",
-            "include": [
-              "minecraft:custom_name"
-            ],
-            "source": "block_entity"
-          },
-          "name": "accelerated_furnace:accel_furnace_3"
+          "name": "accelerated_furnace:accel_furnace_3",
+          "functions": [
+            {
+              "include": [
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity",
+              "function": "minecraft:copy_components"
+            }
+          ]
         }
       ],
-      "rolls": 1
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
   ],
   "random_sequence": "accelerated_furnace:blocks/accel_furnace_3"

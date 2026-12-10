@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": "minecraft:furnace",
-    "S": "#minecraft:stone_crafting_materials"
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "S": {
+      "tag": "minecraft:stone_crafting_materials"
+    }
   },
   "pattern": [
     "SSS",

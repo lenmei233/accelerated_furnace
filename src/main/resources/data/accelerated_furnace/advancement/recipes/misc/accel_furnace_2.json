@@ -14,7 +14,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "accelerated_furnace:accel_furnace_2"
+        "recipe": "accelerated_furnace:accel_furnace_2"
       }
     }
   },

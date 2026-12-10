@@ -1,8 +1,12 @@
 package top.lenmei233.acceleratedfurnace;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -10,12 +14,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.server.level.ServerLevel;
 
 /**
  * 第 N 阶加速熔炉：原版熔炉的全部功能 + 每阶 +20% 熔炼速度。
@@ -24,6 +26,14 @@ import net.minecraft.server.level.ServerLevel;
 public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
     /** 每阶额外提升的熔炼速度（20%）。 */
     public static final float SPEED_PER_TIER = 0.2F;
+
+    /** NeoForge 1.21.1 起方块必须提供 codec；数据驱动定义时可用 "tier" 字段。 */
+    private static final MapCodec<AcceleratedFurnaceBlock> CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(
+                    Codec.intRange(1, AcceleratedFurnaceBlocks.MAX_TIER).fieldOf("tier")
+                            .forGetter(AcceleratedFurnaceBlock::getTier),
+                    propertiesCodec())
+                    .apply(instance, AcceleratedFurnaceBlock::new));
 
     private final int tier;
 
@@ -48,6 +58,11 @@ public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
     }
 
     @Override
+    protected MapCodec<? extends AcceleratedFurnaceBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AcceleratedFurnaceBlockEntity(pos, state);
     }
@@ -59,7 +74,7 @@ public class AcceleratedFurnaceBlock extends AbstractFurnaceBlock {
         }
         return (tickLevel, tickPos, tickState, blockEntity) -> {
             if (blockEntity instanceof AcceleratedFurnaceBlockEntity furnace && tickLevel instanceof ServerLevel serverLevel) {
-                AbstractFurnaceBlockEntity.serverTick(serverLevel, tickPos, tickState, furnace);
+                AcceleratedFurnaceBlockEntity.serverTick(serverLevel, tickPos, tickState, furnace);
             }
         };
     }

@@ -1,27 +1,22 @@
-plugins { id 'java'; id 'net.minecraftforge.gradle' version '[7.0.17,8)' }
-version = '1.0.0-r8'
-group = 'top.lenmei233.acceleratedfurnace'
-base { archivesName = 'accelerated_furnace' }
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-minecraft {
-    runs {
-        configureEach { workingDir = layout.projectDirectory.dir('run') }
-        register('client')
-        register('server') { args '--nogui' }
-    }
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
 }
-repositories {
-    minecraft.mavenizer(it)
-    maven fg.forgeMaven
-    maven fg.minecraftLibsMaven
-    mavenCentral()
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = project.neo_version
+    runs { client { client() }; server { server(); programArgument '--nogui' } }
+    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
-dependencies { implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.0.9') }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
-    def props = [mod_id: 'accelerated_furnace', mod_name: 'Accelerated Furnace', mod_version: project.version,
-                 minecraft_version: '26.3', forge_version: '66.0.9']
+    def props = [minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+                 neo_version: neo_version, loader_version_range: loader_version_range,
+                 mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version]
     inputs.properties props
     filteringCharset = 'UTF-8'
-    filesMatching('META-INF/mods.toml') { expand props }
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
 }
